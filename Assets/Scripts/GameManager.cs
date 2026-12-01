@@ -98,6 +98,7 @@ public class GameManager : MonoBehaviour
 
         try
         {
+            
             Quesito quesito = ObtenerQuesito(indice);
             QuesitoRuleta ficha = quesito?.ficha;
             int aciertos = panel.Aciertos(letra);

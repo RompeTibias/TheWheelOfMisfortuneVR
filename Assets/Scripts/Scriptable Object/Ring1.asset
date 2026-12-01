@@ -20,3 +20,4 @@ MonoBehaviour:
   - {fileID: -265655667412977944, guid: bf121dd443c2daa4084728ee5b332ac3, type: 3}
   - {fileID: -8653366993961292497, guid: bf121dd443c2daa4084728ee5b332ac3, type: 3}
   rarity: 0
+  id: ring_power

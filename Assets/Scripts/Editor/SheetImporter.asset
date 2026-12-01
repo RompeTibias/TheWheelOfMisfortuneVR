@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: SheetImporter
   m_EditorClassIdentifier: Assembly-CSharp-Editor::SheetImporter
   objectLink: https://docs.google.com/spreadsheets/d/e/2PACX-1vQQ7Lj1T_DEC9PdKe7h-TBLiN3MpH-zTAGa89RPcZZFc8h5JGvmVGSvyjUTE2gNZ5FSvQRzFiYmhSiW/pub?gid=532305405&single=true&output=tsv
-  parameterLink: https://docs.google.com/spreadsheets/d/e/2PACX-1vQQ7Lj1T_DEC9PdKe7h-TBLiN3MpH-zTAGa89RPcZZFc8h5JGvmVGSvyjUTE2gNZ5FSvQRzFiYmhSiW/pub?gid=532305405&single=true&output=tsv
+  parameterLink: https://docs.google.com/spreadsheets/d/e/2PACX-1vQQ7Lj1T_DEC9PdKe7h-TBLiN3MpH-zTAGa89RPcZZFc8h5JGvmVGSvyjUTE2gNZ5FSvQRzFiYmhSiW/pub?gid=643107823&single=true&output=tsv
   rarityTable: {fileID: 11400000, guid: d20c880f020ecb54f992e820af44b44a, type: 2}

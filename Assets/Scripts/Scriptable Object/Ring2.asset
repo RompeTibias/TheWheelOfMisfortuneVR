@@ -19,3 +19,4 @@ MonoBehaviour:
   materials:
   - {fileID: 1743980999017657375, guid: d6c6f0162347bf84e8401e6acdefc00a, type: 3}
   rarity: 0
+  id: ring_luck

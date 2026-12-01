@@ -78,6 +78,8 @@ public class RarityTable : ScriptableObject
        
        return interpolate;
     }
+    
+#if UNITY_EDITOR
 
     public void ApplyImport(
         float common1, float rare1, float epic1, float legendary1,
@@ -90,5 +92,8 @@ public class RarityTable : ScriptableObject
         roundMax = newRoundMax;
         curve = newCurve;
     }
+    
+#endif
+    
 }
 

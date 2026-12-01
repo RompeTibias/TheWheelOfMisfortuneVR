@@ -31,6 +31,14 @@ public class ShopItemData : ScriptableObject
     [SerializeField] private string id;
 
 
+    public string Id
+    {
+        get
+        {
+            return id;
+        }
+    }
+    
     public int Price
     {
         get
@@ -65,7 +73,13 @@ public class ShopItemData : ScriptableObject
     
     #if UNITY_EDITOR
     public void ApplyImport(
-        string newName, string newDescription, int newPrice, Rarity newRarity 
-    ){}
+        string newName, string newDescription, int newPrice, Rarity newRarity
+    )
+    {
+        displayName =  newName;
+        description = newDescription;
+        price = newPrice;
+        rarity = newRarity;
+    }
     #endif
 }
