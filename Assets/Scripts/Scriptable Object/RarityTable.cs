@@ -78,7 +78,6 @@ public class RarityTable : ScriptableObject
        
        return interpolate;
     }
-    
 #if UNITY_EDITOR
 
     public void ApplyImport(

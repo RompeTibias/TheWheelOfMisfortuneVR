@@ -1,6 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Networking;
+using System.Collections.Generic;
 
 
 [CreateAssetMenu(
@@ -81,15 +82,20 @@ public class SheetImporter : ScriptableObject
         return null;
     }
 
-    /*public void FindAllItems()
+    private List<ShopItemData> FindAllItems()
     {
-        dataArray = AssetDatabase.FindAssets("t:ShopItemData");
+         List<ShopItemData> ringsSaved = new List<ShopItemData>();
+         
+        string [] guids = AssetDatabase.FindAssets("t:ShopItemData");
 
-        if (dataArray.Length >= 1)
+        foreach (string guid in guids)
         {
-            path = AssetDatabase.GUIDToAssetPath(dataArray[0]);
+           string path = AssetDatabase.GUIDToAssetPath(guid);
 
-            colorPalette = AssetDatabase.LoadAssetAtPath<ShopItemData>(path);
+            ShopItemData load  = AssetDatabase.LoadAssetAtPath<ShopItemData>(path);
+            
+            ringsSaved.Add(load);
         }
-    }*/
+        return ringsSaved;
+    }
 }
