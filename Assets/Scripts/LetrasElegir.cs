@@ -3,7 +3,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
-using UnityEngine.Events;
 
 public class LetrasElegir : MonoBehaviour
 {
