@@ -59,4 +59,9 @@ public class LetrasElegir : MonoBehaviour
         Debug.Log("Letra elegida: " + letraElegida);
         OnLetraElegida?.Invoke(letraElegida);
     }
+    public void SetInteractable(bool isInteractable)
+    {
+        if (simpleInteractable != null)
+            simpleInteractable.enabled = isInteractable;
+    }
 }

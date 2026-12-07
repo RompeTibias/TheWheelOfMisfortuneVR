@@ -20,6 +20,13 @@ public class RuletaVRuno : MonoBehaviour
     public int QuesitoCaido { get; private set; } = -1;
     private bool resultadoDisponible;
 
+    public static event System.Action<int> OnWheelStopped;
+
+    public void SetSpinLocked(bool isLocked)
+    {
+        BloqueoGiro = isLocked ? 1f : 0f;
+    }
+
     public bool IntentarTomarResultado(out int indice)
     {
         indice = QuesitoCaido;
@@ -190,5 +197,7 @@ public class RuletaVRuno : MonoBehaviour
         QuesitoCaido = Mathf.FloorToInt(angulo / gradosPorQuesito) % total;
         resultadoDisponible = true;
         resultadoPendiente = false;
+
+        OnWheelStopped?.Invoke(QuesitoCaido);
     }
 }
