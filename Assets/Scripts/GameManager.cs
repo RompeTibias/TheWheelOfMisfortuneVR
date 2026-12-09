@@ -1,12 +1,18 @@
+using System;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    public static event Action<char, int, float, int> OnLetterEvaluated;
+    public static event Action<float, int> OnSkillEconomyChanged;
+    public static event Action OnTurnForceEnded;
+
     public float pointsActual;
     public float pointsNeeded;
     public float actualRound;
     public float moneyActual;
-    [System.Serializable]
+
+    [Serializable]
     private class Quesito
     {
         public QuesitoRuleta ficha;
@@ -19,9 +25,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] private RuletaVRuno ruletaVRuno;
     [SerializeField] private managerPanel panel;
     [SerializeField] private Quesito[] quesitos = new Quesito[0];
+    [SerializeField] private int moneyPerHit = 5;
 
-    private int quesitoPendiente = -1;
-    private GameObject indicadorActivo;
+    private int pendingSliceIndex = -1;
+    private GameObject activeIndicator;
 
     private void Awake()
     {
@@ -51,101 +58,106 @@ public class GameManager : MonoBehaviour
 
     private void OnEnable()
     {
-        if (ruletaVRuno == null || panel == null)
-        {
-            Debug.LogError("GameManager necesita una ruleta y un panel de letras.", this);
-            return;
-        }
-
-        panel.LetrasGestionadasPorTurno = true;
-        LetrasElegir.OnLetraElegida += ProcesarLetra;
+        if (panel != null)
+            panel.LetrasGestionadasPorTurno = true;
     }
 
     private void OnDisable()
     {
-        LetrasElegir.OnLetraElegida -= ProcesarLetra;
         if (panel != null)
             panel.LetrasGestionadasPorTurno = false;
-        if (quesitoPendiente >= 0 && ruletaVRuno != null)
-            ruletaVRuno.BloqueoGiro = 0f;
-        quesitoPendiente = -1;
+
+        pendingSliceIndex = -1;
     }
 
-    private void Update()
+    public void SyncEconomy(float currentPoints, float targetPoints, int currentMoney)
     {
-        if (quesitoPendiente >= 0 || ruletaVRuno == null || panel == null ||
-            !ruletaVRuno.IntentarTomarResultado(out int indice))
+        pointsActual = currentPoints;
+        pointsNeeded = targetPoints;
+        moneyActual = currentMoney;
+    }
+
+    public void StartSliceTurn(int sliceIndex)
+    {
+        if (ruletaVRuno != null)
+            ruletaVRuno.IntentarTomarResultado(out _);
+
+        pendingSliceIndex = sliceIndex;
+
+        if (activeIndicator != null)
+            activeIndicator.SetActive(false);
+        activeIndicator = null;
+
+        ExecuteSliceSkill(GetSlice(sliceIndex)?.ficha?.postGiro);
+    }
+
+    public void EvaluateLetter(char letter)
+    {
+        if (pendingSliceIndex < 0 || panel == null)
             return;
 
-        quesitoPendiente = indice;
-        ruletaVRuno.BloqueoGiro = 1f;
+        int sliceIndex = pendingSliceIndex;
+        pendingSliceIndex = -1;
+        letter = char.ToUpperInvariant(letter);
 
-        if (indicadorActivo != null)
-            indicadorActivo.SetActive(false);
-        indicadorActivo = null;
+        Quesito slice = GetSlice(sliceIndex);
+        QuesitoRuleta sliceData = slice?.ficha;
+        int hits = panel.Aciertos(letter);
 
-        EjecutarHabilidad(ObtenerQuesito(indice)?.ficha?.postGiro);
+        if (hits == 0)
+        {
+            ExecuteSliceSkill(sliceData?.fallo, letter, 0);
+            OnLetterEvaluated?.Invoke(letter, 0, 0f, 0);
+            return;
+        }
+
+        float earnedPoints = (slice?.puntos ?? 1f) * hits;
+        int earnedMoney = moneyPerHit * hits;
+
+        activeIndicator = slice?.indicador;
+        if (activeIndicator != null)
+            activeIndicator.SetActive(true);
+
+        ExecuteSliceSkill(sliceData?.acierto, letter, hits);
+        OnLetterEvaluated?.Invoke(letter, hits, earnedPoints, earnedMoney);
     }
 
-    private void ProcesarLetra(char letra)
+    public void CompleteBoardSolve(bool isSolved)
     {
-        if (quesitoPendiente < 0)
+        if (!isSolved || pendingSliceIndex < 0)
             return;
 
-        int indice = quesitoPendiente;
-        quesitoPendiente = -1;
-        letra = char.ToUpperInvariant(letra);
-
-        try
-        {
-            
-            Quesito quesito = ObtenerQuesito(indice);
-            QuesitoRuleta ficha = quesito?.ficha;
-            int aciertos = panel.Aciertos(letra);
-            if (aciertos == 0)
-            {
-                EjecutarHabilidad(ficha?.fallo, letra);
-                return;
-            }
-
-            pointsActual += (quesito?.puntos ?? 1f) * aciertos;
-            indicadorActivo = quesito?.indicador;
-            if (indicadorActivo != null)
-                indicadorActivo.SetActive(true);
-            EjecutarHabilidad(ficha?.acierto, letra, aciertos);
-        }
-        finally
-        {
-            ruletaVRuno.BloqueoGiro = 0f;
-        }
+        QuesitoRuleta sliceData = GetSlice(pendingSliceIndex)?.ficha;
+        pendingSliceIndex = -1;
+        ExecuteSliceSkill(sliceData?.resolver);
     }
 
-    // Llama a este método al confirmar que la frase se ha resuelto.
-    public void ConfirmarResolucion()
+
+    public void ForceEndTurn()
     {
-        if (quesitoPendiente < 0)
+        pendingSliceIndex = -1;
+        OnTurnForceEnded?.Invoke();
+    }
+
+    private void ExecuteSliceSkill(HabilidadQuesito skill, char? letter = null, int hits = 0)
+    {
+        if (skill == null)
             return;
 
-        QuesitoRuleta ficha = ObtenerQuesito(quesitoPendiente)?.ficha;
-        quesitoPendiente = -1;
-        try
-        {
-            EjecutarHabilidad(ficha?.resolver);
-        }
-        finally
-        {
-            ruletaVRuno.BloqueoGiro = 0f;
-        }
+        float previousPoints = pointsActual;
+        float previousMoney = moneyActual;
+
+        skill.Ejecutar(this, letter, hits);
+
+        float pointsDelta = pointsActual - previousPoints;
+        int moneyDelta = Mathf.RoundToInt(moneyActual - previousMoney);
+
+        if (!Mathf.Approximately(pointsDelta, 0f) || moneyDelta != 0)
+            OnSkillEconomyChanged?.Invoke(pointsDelta, moneyDelta);
     }
 
-    private void EjecutarHabilidad(HabilidadQuesito habilidad, char? letra = null, int aciertos = 0)
+    private Quesito GetSlice(int index)
     {
-        if (habilidad != null)
-            habilidad.Ejecutar(this, letra, aciertos);
-    }
-
-    private Quesito ObtenerQuesito(int indice)
-    {
-        return indice >= 0 && indice < quesitos.Length ? quesitos[indice] : null;
+        return index >= 0 && index < quesitos.Length ? quesitos[index] : null;
     }
 }

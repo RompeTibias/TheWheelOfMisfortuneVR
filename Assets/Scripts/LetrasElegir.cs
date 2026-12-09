@@ -3,7 +3,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
-using UnityEngine.Events;
 
 public class LetrasElegir : MonoBehaviour
 {
@@ -59,5 +58,10 @@ public class LetrasElegir : MonoBehaviour
     {
         Debug.Log("Letra elegida: " + letraElegida);
         OnLetraElegida?.Invoke(letraElegida);
+    }
+    public void SetInteractable(bool isInteractable)
+    {
+        if (simpleInteractable != null)
+            simpleInteractable.enabled = isInteractable;
     }
 }

@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
-using UnityEngine.Events;
 
 public class managerPanel : MonoBehaviour
 {
@@ -47,8 +45,8 @@ public class managerPanel : MonoBehaviour
 
     }
 
-    
-    public virtual void Aciertos(char letraIntentada)
+
+    public virtual int Aciertos(char letraIntentada)
     {
         int aciertos = 0;
         List<GameObject> filasJuntas = new List<GameObject>();
@@ -68,7 +66,7 @@ public class managerPanel : MonoBehaviour
             }
         }
 
-       
+
         if (aciertos == 0)
         {
             Debug.Log("la letra " + letraIntentada + " no esta en la frase");
@@ -78,7 +76,7 @@ public class managerPanel : MonoBehaviour
             Debug.Log("la letra " + letraIntentada + " esta en la frase y se ha revelado " + aciertos + " veces");
         }
 
-        //return aciertos;
+        return aciertos;
     }
 
     public virtual void CargarFrase(string frase)
