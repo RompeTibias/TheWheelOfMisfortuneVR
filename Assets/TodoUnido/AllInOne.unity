@@ -128,6 +128,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 13163398}
+  - component: {fileID: 13163399}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -150,6 +151,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &13163399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 13163397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d22006a94ef42b46bca0471c7543b68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameController
+  wheel: {fileID: 1911697818}
+  boardManager: {fileID: 574386556}
+  shopManager: {fileID: 0}
+  decisionPanel: {fileID: 126197167}
+  solvePanel: {fileID: 515050093}
+  lettersContainer: {fileID: 1372122021}
+  currentPhase: 0
+  currentPoints: 0
+  targetPoints: 100
+  currentMoney: 10
+  currentRound: 1
 --- !u!1001 &13208058
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4206,6 +4230,53 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7173705976665337249, guid: 6f6690c7b30d885408a108f0cf3f392a, type: 3}
   m_PrefabInstance: {fileID: 511336079}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &515050092
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 515050094}
+  - component: {fileID: 515050093}
+  m_Layer: 0
+  m_Name: SolvePanelManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &515050093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 515050092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5284b524d590567478d84915c37948f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SolvePanelVR
+  panel: {fileID: 574386553}
+  bonusPoints: 50
+  bonusMoney: 10
+--- !u!4 &515050094
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 515050092}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.07756, y: 1.17815, z: 1.9545}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &528489739
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16527,3 +16598,4 @@ SceneRoots:
   - {fileID: 574386555}
   - {fileID: 13163398}
   - {fileID: 126197168}
+  - {fileID: 515050094}
