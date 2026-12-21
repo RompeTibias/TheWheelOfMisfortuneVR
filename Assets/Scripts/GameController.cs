@@ -23,7 +23,7 @@ public class GameController : MonoBehaviour
     [SerializeField] private RuletaVRuno wheel;
     [SerializeField] private GameManager boardManager;
     [SerializeField] private ShopManager shopManager;
-    // [SerializeField] private DecisionPanelVR decisionPanel;
+    [SerializeField] private DecisionPanelVR decisionPanel;
     //[SerializeField] private SolvePanelVR solvePanel;
     [SerializeField] private Transform lettersContainer;
 
@@ -51,8 +51,8 @@ public class GameController : MonoBehaviour
         GameManager.OnSkillEconomyChanged += HandleSkillEconomyChanged;
         GameManager.OnTurnForceEnded += HandleTurnForceEnded;
 
-        ////DecisionPanelVR.OnSpinAgainChosen += HandleSpinAgainChosen;
-        ////DecisionPanelVR.OnSolveChosen += HandleSolveChosen;
+        DecisionPanelVR.OnSpinAgainChosen += HandleSpinAgainChosen;
+        DecisionPanelVR.OnSolveChosen += HandleSolveChosen;
         ////SolvePanelVR.OnSolveAttempted += HandleSolveAttempted;
 
         ItemPickUp.OnPowerUpUsed += HandlePowerUpUsed;
@@ -68,8 +68,8 @@ public class GameController : MonoBehaviour
         GameManager.OnSkillEconomyChanged -= HandleSkillEconomyChanged;
         GameManager.OnTurnForceEnded -= HandleTurnForceEnded;
 
-        //DecisionPanelVR.OnSpinAgainChosen -= HandleSpinAgainChosen;
-        //DecisionPanelVR.OnSolveChosen -= HandleSolveChosen;
+        DecisionPanelVR.OnSpinAgainChosen -= HandleSpinAgainChosen;
+        DecisionPanelVR.OnSolveChosen -= HandleSolveChosen;
         //SolvePanelVR.OnSolveAttempted -= HandleSolveAttempted;
 
         ItemPickUp.OnPowerUpUsed -= HandlePowerUpUsed;
@@ -255,8 +255,8 @@ public class GameController : MonoBehaviour
 
         SetLettersInteractable(newPhase == GamePhase.ChoosingLetter);
 
-        //if (decisionPanel != null)
-        //    decisionPanel.SetVisible(newPhase == GamePhase.PlayerDecision);
+        if (decisionPanel != null)
+            decisionPanel.SetVisible(newPhase == GamePhase.PlayerDecision);
 
         //if (solvePanel != null)
         //    solvePanel.SetVisible(newPhase == GamePhase.SolvingBoard);

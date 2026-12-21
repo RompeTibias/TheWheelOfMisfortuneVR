@@ -200,4 +200,13 @@ public class RuletaVRuno : MonoBehaviour
 
         OnWheelStopped?.Invoke(QuesitoCaido);
     }
+
+    // Solo para probar sin gafas
+    [ContextMenu("Girar (prueba)")]
+    private void GirarPrueba()
+    {
+        if (!Application.isPlaying || BloqueoGiro > 0f) return;
+
+        velocidadAngular = Random.Range(80f, 150f);
+    }
 }

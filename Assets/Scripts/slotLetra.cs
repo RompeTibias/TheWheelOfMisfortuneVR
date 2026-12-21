@@ -7,6 +7,7 @@ public class slotLetra : MonoBehaviour
     [SerializeField] private GameObject caraDelante;
     [SerializeField] private GameObject caraDetras;
     public char letraActual;
+    private char triedLetter; // Letra que el jugador ha intentado adivinar
     public bool oculta; // true cuando la letra está oculta, false cuando se ha revelado o es espacio
 
     public void SetLetra(char nuevaLetra)
@@ -46,5 +47,27 @@ public class slotLetra : MonoBehaviour
 
         // Asignamos la letra al TextMeshPro para que aparezca
         letra.text = letraActual.ToString();
+    }
+
+    public void ShowGuessing(char guessedLetter)
+    {
+        triedLetter = guessedLetter;
+        caraDetras.SetActive(false);
+        caraDelante.SetActive(true);
+        letra.text = guessedLetter.ToString();
+    }
+    public void DeleteGuess()
+    {
+        if (!oculta) return;
+
+        triedLetter = ' '; // Reinicia la letra intentada
+        caraDelante.SetActive(false);
+        caraDetras.SetActive(true);
+        letra.text = "";
+    }
+
+    public bool CorrectGuess()
+    {
+        return triedLetter == letraActual;
     }
 }

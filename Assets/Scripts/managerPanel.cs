@@ -1,11 +1,9 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class managerPanel : MonoBehaviour
 {
     internal bool LetrasGestionadasPorTurno { get; set; }
-    public static event Action<int> AciertosEvent;
 
     // ORDEN L>R las letras del panel de letras 
     // protected para que los hijos puedan leer les listas
@@ -40,32 +38,45 @@ public class managerPanel : MonoBehaviour
         CargarFrase(frasePrueba);
     }
 
-    protected virtual void Update()
+    // Todas las casillas del panel, de la fila 1 a la 5
+    private List<GameObject> GetAllSlots()
     {
-
-    }
-
-
-    public virtual int Aciertos(char letraIntentada)
-    {
-        int aciertos = 0;
         List<GameObject> filasJuntas = new List<GameObject>();
         filasJuntas.AddRange(fila1);
         filasJuntas.AddRange(fila2);
         filasJuntas.AddRange(fila3);
         filasJuntas.AddRange(fila4);
         filasJuntas.AddRange(fila5);
+        return filasJuntas;
+    }
 
-        for (int i = 0; i < filasJuntas.Count; i++)
+    // Solo las casillas que faltan por revelar, en orden de lectura
+    public List<slotLetra> GetHiddenSlots()
+    {
+        List<slotLetra> hiddenSlots = new List<slotLetra>();
+
+        foreach (GameObject slotObject in GetAllSlots())
         {
-            slotLetra slot = filasJuntas[i].GetComponent<slotLetra>();
-            if (slot.letraActual == letraIntentada && slot.oculta)
+            slotLetra slot = slotObject.GetComponent<slotLetra>();
+            if (slot.oculta)
+                hiddenSlots.Add(slot);
+        }
+
+        return hiddenSlots;
+    }
+
+    public virtual int Aciertos(char letraIntentada)
+    {
+        int aciertos = 0;
+
+        foreach (slotLetra slot in GetHiddenSlots())
+        {
+            if (slot.letraActual == letraIntentada)
             {
                 slot.Revelar();
                 aciertos++;
             }
         }
-
 
         if (aciertos == 0)
         {
