@@ -107,3 +107,6 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Restos de las builds IL2CPP, Unity los genera en cada build
+*_BackUpThisFolder_ButDontShipItWithYourGame/
