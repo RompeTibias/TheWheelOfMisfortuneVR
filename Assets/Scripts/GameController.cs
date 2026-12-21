@@ -24,7 +24,7 @@ public class GameController : MonoBehaviour
     [SerializeField] private GameManager boardManager;
     [SerializeField] private ShopManager shopManager;
     [SerializeField] private DecisionPanelVR decisionPanel;
-    //[SerializeField] private SolvePanelVR solvePanel;
+    [SerializeField] private SolvePanelVR solvePanel;
     [SerializeField] private Transform lettersContainer;
 
     [Header("stats")]
@@ -53,7 +53,7 @@ public class GameController : MonoBehaviour
 
         DecisionPanelVR.OnSpinAgainChosen += HandleSpinAgainChosen;
         DecisionPanelVR.OnSolveChosen += HandleSolveChosen;
-        ////SolvePanelVR.OnSolveAttempted += HandleSolveAttempted;
+        SolvePanelVR.OnSolveAttempted += HandleSolveAttempted;
 
         ItemPickUp.OnPowerUpUsed += HandlePowerUpUsed;
         ShopManager.OnMoneySpent += HandleMoneySpent;
@@ -70,7 +70,7 @@ public class GameController : MonoBehaviour
 
         DecisionPanelVR.OnSpinAgainChosen -= HandleSpinAgainChosen;
         DecisionPanelVR.OnSolveChosen -= HandleSolveChosen;
-        //SolvePanelVR.OnSolveAttempted -= HandleSolveAttempted;
+        SolvePanelVR.OnSolveAttempted -= HandleSolveAttempted;
 
         ItemPickUp.OnPowerUpUsed -= HandlePowerUpUsed;
         ShopManager.OnMoneySpent -= HandleMoneySpent;
@@ -253,13 +253,13 @@ public class GameController : MonoBehaviour
         if (wheel != null)
             wheel.SetSpinLocked(newPhase != GamePhase.WaitingForSpin);
 
-        SetLettersInteractable(newPhase == GamePhase.ChoosingLetter);
+        SetLettersInteractable(newPhase == GamePhase.ChoosingLetter || newPhase == GamePhase.SolvingBoard);
 
         if (decisionPanel != null)
             decisionPanel.SetVisible(newPhase == GamePhase.PlayerDecision);
 
-        //if (solvePanel != null)
-        //    solvePanel.SetVisible(newPhase == GamePhase.SolvingBoard);
+        if (solvePanel != null)
+            solvePanel.SetVisible(newPhase == GamePhase.SolvingBoard);
 
         OnPhaseChanged?.Invoke(currentPhase);
     }
